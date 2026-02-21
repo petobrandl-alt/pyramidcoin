@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyramidCoin 🔺</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --gold: #FFD700; --gold2: #FFA500; --bg: #0d0d0d; --red: #ff4444; }
+body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+.hero {
+min-height: 100vh; display: flex; flex-direction: column;
+align-items: center; justify-content: center; text-align: center;
+padding: 40px 20px;
+background: radial-gradient(ellipse at center, #1a1000 0%, #0d0d0d 70%);
+}
+.pyramid { font-size: 120px; line-height: 1; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 40px rgba(255,215,0,0.5)); margin-bottom: 20px; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.logo-text { font-family:‘Bebas Neue’,sans-serif; font-size:clamp(4rem,12vw,9rem); background:linear-gradient(135deg,#FFD700,#FFA500,#FFD700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:4px; line-height:1; }
+.ticker { font-family:‘Bebas Neue’,sans-serif; font-size:1.5rem; color:var(–gold2); letter-spacing:6px; margin:10px 0 30px; opacity:0.7; }
+.tagline { font-size:clamp(1rem,2.5vw,1.4rem); color:#ccc; max-width:600px; line-height:1.6; margin-bottom:40px; }
+.tagline strong { color:var(–gold); }
+.cta-btn { background:linear-gradient(135deg,var(–gold),var(–gold2)); color:#000; font-weight:800; font-size:1rem; padding:16px 40px; border:none; cursor:pointer; letter-spacing:2px; text-transform:uppercase; transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 0 30px rgba(255,215,0,0.3); }
+.cta-btn:hover { transform:scale(1.05); box-shadow:0 0 50px rgba(255,215,0,0.5); }
+.disclaimer-tiny { font-size:9px; color:#333; margin-top:12px; max-width:400px; }
+
+.ticker-bar { background:var(–gold); color:#000; font-weight:800; font-size:12px; letter-spacing:2px; padding:10px 0; overflow:hidden; white-space:nowrap; }
+.ticker-bar-inner { display:inline-block; animation:ticker 25s linear infinite; }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; max-width:900px; margin:60px auto; padding:0 20px; }
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+.stat { background:#111; border:1px solid #222; padding:30px 20px; text-align:center; }
+.stat-value { font-family:‘Bebas Neue’,sans-serif; font-size:3rem; color:var(–gold); line-height:1; }
+.stat-label { font-size:11px; color:#555; letter-spacing:2px; text-transform:uppercase; margin-top:8px; }
+
+.section { max-width:900px; margin:0 auto 80px; padding:0 20px; }
+.section-title { font-family:‘Bebas Neue’,sans-serif; font-size:3rem; color:var(–gold); margin-bottom:30px; letter-spacing:3px; }
+
+.pyramid-levels { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.level { display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:13px; letter-spacing:1px; text-transform:uppercase; transition:transform 0.2s; cursor:default; }
+.level:hover { transform:scale(1.03); }
+.level-bar { display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+.l1 .level-bar { width:100px; height:44px; background:#FFD700; font-size:10px; }
+.l2 .level-bar { width:200px; height:44px; background:#FFC200; }
+.l3 .level-bar { width:320px; height:44px; background:#FF9E00; }
+.l4 .level-bar { width:460px; height:44px; background:#FF7A00; }
+.l5 .level-bar { width:620px; height:44px; background:#FF5500; color:#fff; }
+@media(max-width:700px){.l3 .level-bar{width:240px}.l4 .level-bar{width:300px}.l5 .level-bar{width:340px;font-size:11px}}
+
+.roadmap { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+@media(max-width:700px){.roadmap{grid-template-columns:1fr 1fr}}
+.road-item { background:#111; border:1px solid #1e1e1e; padding:20px; border-top:3px solid var(–gold2); }
+.road-phase { font-size:9px; letter-spacing:3px; color:var(–gold2); text-transform:uppercase; margin-bottom:10px; }
+.road-title { font-family:‘Bebas Neue’,sans-serif; font-size:1.4rem; margin-bottom:10px; }
+.road-items { list-style:none; font-size:12px; color:#666; line-height:2; }
+.road-items li::before { content:“→ “; color:var(–gold2); }
+
+.testimonials { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+@media(max-width:600px){.testimonials{grid-template-columns:1fr}}
+.testi { background:#111; border:1px solid #1e1e1e; padding:24px; }
+.testi-text { font-size:13px; line-height:1.7; color:#ccc; margin-bottom:16px; font-style:italic; }
+.testi-author { font-size:11px; color:var(–gold2); letter-spacing:1px; }
+
+footer { background:#080808; border-top:1px solid #1a1a1a; padding:40px 20px; text-align:center; }
+.footer-logo { font-family:‘Bebas Neue’,sans-serif; font-size:2rem; color:var(–gold); letter-spacing:4px; margin-bottom:16px; }
+.footer-disclaimer { font-size:10px; color:#333; max-width:600px; margin:0 auto; line-height:1.8; }
+
+.badge { display:inline-block; background:rgba(255,68,68,0.1); border:1px solid var(–red); color:var(–red); font-size:9px; letter-spacing:2px; text-transform:uppercase; padding:4px 12px; margin-bottom:20px; }
+.price-widget { background:#111; border:1px solid #222; display:inline-block; padding:12px 24px; margin-top:20px; font-family:‘Bebas Neue’,sans-serif; }
+.price-label { font-size:10px; color:#555; letter-spacing:2px; }
+.price-value { font-size:2rem; color:var(–gold); }
+.price-change { font-size:12px; color:#00ff88; }
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">⚠ Satirical project — not financial advice</div>
+  <div class="pyramid">🔺</div>
+  <div class="logo-text">PyramidCoin</div>
+  <div class="ticker">$PYRMD • BSC • TRC-20 • And 3 more chains because why not</div>
+  <p class="tagline">
+    The first cryptocurrency that is <strong>openly a pyramid scheme</strong>.<br>
+    No whitepapers stuffed with buzzwords. Just pure, honest geometry.
+  </p>
+  <div class="price-widget">
+    <div class="price-label">Current Price</div>
+    <div class="price-value" id="price">$0.000042</div>
+    <div class="price-change" id="change">▲ +6969% today</div>
+  </div>
+  <br><br>
+  <button class="cta-btn" onclick="alert('Congratulations! You are now part of the pyramid. 🔺\n\n(This is satire. Buy nothing.)')">
+    🔺 Buy $PYRMD — Now!
+  </button>
+  <div class="disclaimer-tiny">* Past performance does not guarantee future losses. But they're probably coming.</div>
+</div>
+
+<div class="ticker-bar">
+  <div class="ticker-bar-inner">
+    🔺 $PYRMD +6969% &nbsp;|&nbsp; "TO THE MOON" — our CEO (anonymous) &nbsp;|&nbsp; New listing on an exchange you've never heard of &nbsp;|&nbsp; 420 TRILLION token supply &nbsp;|&nbsp; Audit in progress (18 months and counting) &nbsp;|&nbsp; Liquidity SAFU (trust us) &nbsp;|&nbsp; 🔺 $PYRMD +6969% &nbsp;|&nbsp; "TO THE MOON" — our CEO (anonymous) &nbsp;|&nbsp; New listing on an exchange you've never heard of &nbsp;|&nbsp; 420 TRILLION token supply &nbsp;|&nbsp; Audit in progress (18 months and counting) &nbsp;|&nbsp; Liquidity SAFU (trust us) &nbsp;
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-value">420T</div><div class="stat-label">Tokens in circulation</div></div>
+  <div class="stat"><div class="stat-value">∞</div><div class="stat-label">% APY (not guaranteed)</div></div>
+  <div class="stat"><div class="stat-value">0</div><div class="stat-label">Audits completed</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">How It Works 🔺</div>
+  <div class="pyramid-levels">
+    <div class="level l1"><div class="level-bar">😎 Founders</div></div>
+    <div class="level l2"><div class="level-bar">Early Investors</div></div>
+    <div class="level l3"><div class="level-bar">Their Friends</div></div>
+    <div class="level l4"><div class="level-bar">People Who Saw a TikTok</div></div>
+    <div class="level l5"><div class="level-bar">You (probably)</div></div>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-size:12px;color:#444;">
+    The system works as long as new participants keep joining. It will mathematically and inevitably fail. That's basically the entire whitepaper.
+  </p>
+</div>
+
+<div class="section">
+  <div class="section-title">Roadmap 🗺️</div>
+  <div class="roadmap">
+    <div class="road-item">
+      <div class="road-phase">Phase 1 — Done ✅</div>
+      <div class="road-title">Genesis</div>
+      <ul class="road-items">
+        <li>Came up with the name</li>
+        <li>Made the token gold</li>
+        <li>Built this website</li>
+        <li>Done 🎉</li>
+      </ul>
+    </div>
+    <div class="road-item">
+      <div class="road-phase">Phase 2 — Soon™</div>
+      <div class="road-title">Hype</div>
+      <ul class="road-items">
+        <li>Discord server</li>
+        <li>Telegram group</li>
+        <li>Pyramid NFT collection</li>
+        <li>Influencer partnerships</li>
+      </ul>
+    </div>
+    <div class="road-item">
+      <div class="road-phase">Phase 3 — Q∞</div>
+      <div class="road-title">Moon</div>
+      <ul class="road-items">
+        <li>Binance listing*</li>
+        <li>Metaverse pyramid</li>
+        <li>AI integration (buzzword)</li>
+        <li>*probably not Binance</li>
+      </ul>
+    </div>
+    <div class="road-item">
+      <div class="road-phase">Phase 4 — Reality</div>
+      <div class="road-title">Exit</div>
+      <ul class="road-items">
+        <li>Founders disappear</li>
+        <li>Discord goes offline</li>
+        <li>Token → $0.000000</li>
+        <li>"Rug pull" trending</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">What Investors Say 💬</div>
+  <div class="testimonials">
+    <div class="testi">
+      <div class="testi-text">"I put in my 5-year savings. Now I have a lot of tokens. A LOT of tokens. The value is a separate question."</div>
+      <div class="testi-author">— Joseph K., Bratislava 🔺 Holder</div>
+    </div>
+    <div class="testi">
+      <div class="testi-text">"My financial advisor said no. So I got a new financial advisor. He's a Telegram group admin."</div>
+      <div class="testi-author">— Mark T., Košice 💎 Diamond Hands</div>
+    </div>
+    <div class="testi">
+      <div class="testi-text">"HODL! Just HODL! When it crashes, HODL! When your family starts crying... also HODL!"</div>
+      <div class="testi-author">— Anonymous, Discord #general</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">🔺 PyramidCoin</div>
+  <div class="footer-disclaimer">
+    PyramidCoin is a satirical / artistic project designed to educate about the risks of meme cryptocurrencies and pyramid schemes.
+    Do not buy any cryptocurrency based on hype, anonymous founders, or promises of unlimited returns.
+    This is not financial advice. This is not any kind of advice. This is a meme.
+    © 2025 PyramidCoin — All rights reserved (founders are anonymous)
+  </div>
+</footer>
+
+<script>
+const prices = ['$0.000042','$0.000069','$0.000031','$0.000088','$0.000011'];
+const changes = ['▲ +6969%','▲ +420%','▼ -50%','▲ +1337%','▼ -99%'];
+let i = 0;
+setInterval(() => {
+  i = (i+1) % prices.length;
+  document.getElementById('price').textContent = prices[i];
+  const ch = document.getElementById('change');
+  ch.textContent = changes[i];
+  ch.style.color = changes[i].includes('▲') ? '#00ff88' : '#ff4444';
+}, 2000);
+</script>
+
+</body>
+</html>
